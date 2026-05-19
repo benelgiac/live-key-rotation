@@ -1,0 +1,41 @@
+apiVersion: v1
+kind: Pod
+spec:
+  containers:
+  - name: kaniko
+    image: gcr.io/kaniko-project/executor:debug
+    command:
+    - sleep
+    args:
+    - infinity
+    env:
+    - name: container
+      value: kube
+  - name: helm
+    image: registry.internal.unified-streaming.com/operations/kubernetes/helm-kubectl/trunk:latest
+    command:
+    - sleep
+    args:
+    - infinity
+  - name: crane
+    image: gcr.io/go-containerregistry/crane@sha256:94f61956845714bea3b788445454ae4827f49a90dcd9dac28255c4cccb6220ad
+    command:
+    - sleep
+    args:
+    - infinity
+  - name: docker-pushrm
+    image: registry.internal.unified-streaming.com/operations/base-images/docker-pushrm/trunk:latest
+    command:
+    - sleep
+    args:
+    - infinity
+  - name: jnlp
+    image: unifiedstreaming/inbound-agent:stable-jdk11
+  - name: manifest-tool
+    image: unifiedstreaming/manifest-tool
+    command:
+    - sleep
+    args:
+    - infinity
+  imagePullSecrets:
+  - name: gitlab-registry

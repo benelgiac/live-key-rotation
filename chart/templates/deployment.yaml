@@ -1,0 +1,80 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "chart.fullname" . }}
+  labels:
+    {{- include "chart.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "chart.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "chart.selectorLabels" . | nindent 8 }}
+      annotations:
+        alwaysrollpods: {{ randAlphaNum 5 | quote }}
+    spec:
+    {{- if .Values.imagePullSecret.secretName }}
+      imagePullSecrets:
+        - name: {{ .Values.imagePullSecret.secretName }}
+    {{- end }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      containers:
+        - name: {{ .Chart.Name }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          env:
+          - name: UspLicenseKey
+            valueFrom:
+              secretKeyRef:
+                name: {{ include "chart.fullname" . }}-license-key
+                key: UspLicenseKey
+          {{- with .Values.env }}
+{{ toYaml . | trim | indent 10 }}
+          {{ end }}
+          volumeMounts:
+          {{- range $key, $val := .Values.apacheconfigs }}
+          - name: apacheconfigs
+            mountPath: /etc/apache2/conf.d/{{ $key }}
+            subPath: {{ $key }}
+          {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+    {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+    {{- end }}
+    {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+    {{- end }}
+      volumes:
+      - name: apacheconfigs
+        configMap:
+          name: {{ include "chart.fullname" . }}-apacheconfigs
+          items:
+          {{- range $key, $val := .Values.apacheconfigs }}
+          - key: {{ $key }}
+            path: {{ $key }}
+          {{- end }}

@@ -1,0 +1,33 @@
+{{- range $key, $value := $.Values.extraIngressMiddlewares }}
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: {{ $key }}
+spec:
+  {{- toYaml $value | nindent 2 }}
+---
+{{- end }}
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: {{ include "chart.fullname" . }}
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`{{ include "chart.fullname" . }}.{{ .Values.environment }}.internal.unified-streaming.com`)
+      services:
+        - name: {{ include "chart.fullname" . }}
+          port: 80
+    {{- range .Values.extraIngressRouteRules }}
+    - kind: Rule
+      match: {{ .match }}
+      middlewares:
+        {{- range .middlewares }}
+        - name: {{ . }}
+        {{- end }}
+      services:
+        - name: {{ include "chart.fullname" $ }}
+          port: 80
+    {{- end }}

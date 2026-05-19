@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+spec:
+  containers:
+  - name: kaniko-arm64
+    image: gcr.io/kaniko-project/executor:debug
+    command:
+    - sleep
+    args:
+    - infinity
+    env:
+    - name: container
+      value: kube
+  - name: jnlp
+    image: unifiedstreaming/inbound-agent:stable-jdk11
+  tolerations:
+  - key: "arch" 
+    operator: "Equal" 
+    value: "arm64" 
+    effect: "NoSchedule" 

@@ -1,0 +1,125 @@
+services:
+  ## Full Apple Bitrate Ladder ##
+  ffmpeg-to-ingest-file-cpix:
+    image: docker.io/unifiedstreaming/live-streaming-ffmpeg:stable
+    container_name: ffmpeg-to-ingest-file-cpix
+    environment:
+      - PUB_POINT_URI=http://origin-file-cpix/ingest-file-cpix/ingest-file-cpix.isml
+      - 'TRACKS={ "video": [ { "width": 192, "height": 108, "bitrate": "400k", "codec": "libx264", "framerate": 25, "gop": 48, "timescale": 25 },{ "width": 384, "height": 216, "bitrate": "750k", "codec": "libx264", "framerate": 25, "gop": 48, "timescale": 25 },{ "width": 768, "height": 432, "bitrate": "1000k", "codec": "libx264", "framerate": 25, "gop": 48, "timescale": 25 },{ "width": 1280, "height": 720, "bitrate": "1500k", "codec": "libx264", "framerate": 25, "gop": 48, "timescale": 25 },{ "width": 1920, "height": 1080, "bitrate": "2200k", "codec": "libx264", "framerate": 25, "gop": 48, "timescale": 25 } ], "audio": [ { "samplerate": 48000, "bitrate": "64k", "codec": "aac", "language": "eng", "timescale": 48000, "frag_duration_micros": 1920000 },{ "samplerate": 48000, "bitrate": "64k", "codec": "aac", "language": "dut", "timescale": 48000, "frag_duration_micros": 1920000 } ] }'
+    depends_on:
+      origin-file-cpix:
+        condition: service_healthy
+    restart: always
+    healthcheck:
+      test: ["CMD", "curl", "-A", "healthcheck", "-f", "http://origin-file-cpix/ingest-file-cpix/ingest-file-cpix.isml/state"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+    networks:
+      - cdn-net
+
+  ffmpeg-to-ingest-http-cpix:
+    image: docker.io/unifiedstreaming/live-streaming-ffmpeg:stable
+    container_name: ffmpeg-to-ingest-http-cpix
+    environment:
+      - PUB_POINT_URI=http://origin-http-cpix/ingest-http-cpix/ingest-http-cpix.isml
+      - 'TRACKS={ "video": [ { "width": 192, "height": 108, "bitrate": "400k", "codec": "libx264", "framerate": 25, "gop": 48, "timescale": 25 },{ "width": 384, "height": 216, "bitrate": "750k", "codec": "libx264", "framerate": 25, "gop": 48, "timescale": 25 },{ "width": 768, "height": 432, "bitrate": "1000k", "codec": "libx264", "framerate": 25, "gop": 48, "timescale": 25 },{ "width": 1280, "height": 720, "bitrate": "1500k", "codec": "libx264", "framerate": 25, "gop": 48, "timescale": 25 },{ "width": 1920, "height": 1080, "bitrate": "2200k", "codec": "libx264", "framerate": 25, "gop": 48, "timescale": 25 } ], "audio": [ { "samplerate": 48000, "bitrate": "64k", "codec": "aac", "language": "eng", "timescale": 48000, "frag_duration_micros": 1920000 },{ "samplerate": 48000, "bitrate": "64k", "codec": "aac", "language": "dut", "timescale": 48000, "frag_duration_micros": 1920000 } ] }'
+    depends_on:
+      origin-http-cpix:
+        condition: service_healthy
+    restart: always
+    healthcheck:
+      test: ["CMD", "curl", "-A", "healthcheck", "-f", "http://origin-http-cpix/ingest-http-cpix/ingest-http-cpix.isml/state"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+    networks:
+      - cdn-net
+
+  origin-http-cpix:
+    image: origin-key-rotation:${ORIGIN_VERSION}
+    build:
+      context: ./docker/origin
+      dockerfile: Dockerfile
+      args:
+        VERSION: "${ORIGIN_VERSION}"
+    container_name: origin-http-cpix
+    ports:
+      - 8080:80
+    cap_add:
+      - NET_ADMIN
+    environment:
+      LOG_LEVEL: warn
+      EXTENDED_STATUS: true
+      UspLicenseKey: "${UspLicenseKey}"
+      PUB_POINT_NAME: ingest-http-cpix
+      PUB_POINT_OPTS: >
+        --archiving=1 --archive_length=3600
+        --archive_segment_length=600 --dvr_window_length=1800
+        --restart_on_encoder_reconnect --hls.minimum_fragment_length=48/25
+        --hls.client_manifest_version=4 --hls.no_audio_only
+        --mpd.minimum_fragment_length=48/25 --mpd.segment_template=time
+        --cpix=${CPIX_PROXY}/test_1234.cpix
+    healthcheck:
+      test: ["CMD", "curl", "-A", "healthcheck", "-f", "http://origin-http-cpix/ingest-http-cpix/ingest-http-cpix.isml/state"]
+      interval: 2s
+      timeout: 1s
+      retries: 30
+    restart: always
+    networks:
+      - cdn-net
+
+  origin-file-cpix:
+    image: origin-key-rotation:${ORIGIN_VERSION}
+    build:
+      context: ./docker/origin
+      dockerfile: Dockerfile
+      args:
+        VERSION: "${ORIGIN_VERSION}"
+    container_name: origin-file-cpix
+    ports:
+      - 8081:80
+    cap_add:
+      - NET_ADMIN
+    environment:
+      LOG_LEVEL: warn
+      EXTENDED_STATUS: true
+      UspLicenseKey: "${UspLicenseKey}"
+      PUB_POINT_NAME: ingest-file-cpix
+      PUB_POINT_OPTS: >
+        --archiving=1 --archive_length=3600
+        --archive_segment_length=600 --dvr_window_length=1800
+        --restart_on_encoder_reconnect --hls.minimum_fragment_length=48/25
+        --hls.client_manifest_version=4 --hls.no_audio_only
+        --mpd.minimum_fragment_length=48/25 --mpd.segment_template=time
+        --cpix=/var/www/unified-origin/cpix/keyrotation.cpix
+    healthcheck:
+      test: ["CMD", "curl", "-A", "healthcheck", "-f", "http://origin-file-cpix/ingest-file-cpix/ingest-file-cpix.isml/state"]
+      interval: 2s
+      timeout: 1s
+      retries: 30
+    restart: always
+    volumes:
+      - ./cpix:/var/www/unified-origin/cpix
+    networks:
+      - cdn-net
+
+  caddy:
+    image: caddy:latest
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - cdn-net
+
+volumes:
+  caddy_data:
+  caddy_config:
+
+networks:
+  cdn-net:
+    driver: bridge
