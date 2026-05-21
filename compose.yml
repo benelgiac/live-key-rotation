@@ -37,7 +37,6 @@ services:
       - cdn-net
 
   origin-http-cpix:
-    image: origin-key-rotation:${ORIGIN_VERSION}
     build:
       context: ./docker/origin
       dockerfile: Dockerfile
@@ -70,7 +69,6 @@ services:
       - cdn-net
 
   origin-file-cpix:
-    image: origin-key-rotation:${ORIGIN_VERSION}
     build:
       context: ./docker/origin
       dockerfile: Dockerfile

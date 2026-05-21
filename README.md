@@ -1,12 +1,10 @@
 ![logo](https://raw.githubusercontent.com/unifiedstreaming/origin/stable/unifiedstreaming-logo-black.png)
 
-# Key Rotation test branch
+# Key Rotation test
 
-This branch contains a docker compose application created to run a live channel
-with key rotation.
+This repository contains a docker compose application created to easily run a live channel with key rotation.
 
-Origin images are build with a slightly modified entrypoint.sh scripts that
-creates the ingest point at startup.
+Origin images are build with a slightly modified entrypoint.sh scripts that creates the ingest point at startup.
 
 Two images are run:
  - origin-file-cpix runs a channel where CPIX is taken from the file in the
@@ -18,7 +16,7 @@ If HTTPS is necessary, origin-file-cpix only is accessible on HTTPS thanks to
 Caddy. In order for this to work, you must:
 
 - customize the included Caddyfile with your IP address
-- docker cp unified-origin-caddy-1:/data/caddy/pki/authorities/local/root.crt ./caddy-root.crt
+- docker cp live-keyrotation-caddy-1:/data/caddy/pki/authorities/local/root.crt ./caddy-root.crt
 - import the caddy root certificate into your android emulator
 - make sure your application trusts user-provided certificates
 
@@ -32,6 +30,19 @@ To run this application:
   - localhost:8081/ingest-file-cpix/ingest-file-cpix.isml/archive
 - if you have setup Caddy for HTTPS, check as well
   - https://localhost/ingest-file-cpix/ingest-file-cpix.isml/.mpd (curl -k maybe necessary)
+
+## CPIX util script
+
+The script `fetch_updated_castlabs_cpix.sh` fetches an updated CPIX document
+from our Castlabs CPIX Proxy that covers the next hour.
+
+Once donwloaded, move it to the /cpix folder and recreate the keyrotation.cpix
+symbolic link.
+
+This is mostly useful to compare side-to-side the differences between using a
+CPIX file or a CPIX proxy for the same channel. Notably, using the file will
+cause PSSH information to be added to the DASH manifest from the first
+encryption period.
 
 # What is Unified Origin?
 
