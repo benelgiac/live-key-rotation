@@ -7,7 +7,7 @@ start_time=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
 if [[ "$OSTYPE" == "darwin"* ]]; then
     end_time=$(date -u -v+1H +"%Y-%m-%dT%H:%M:%SZ")
 else
-    end_time=$(date -u -d "1 hour" +"%Y-%m-%dT%H:%M:%SZ")
+    end_time=$(date -u -d "30 seconds" +"%Y-%m-%dT%H:%M:%SZ")
 fi
 
 # Sanitize timestamps for the filename (removes colons, e.g., 2026-04-09T090000Z)

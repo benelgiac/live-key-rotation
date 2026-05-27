@@ -37,7 +37,7 @@
     <ContentKeyPeriod id="177383283" start="2026-05-08T15:10:00Z" end="2027-05-21T13:50:00Z"/>
   </ContentKeyPeriodList>
   <ContentKeyUsageRuleList>
-    <ContentKeyUsageRule kid="804ea173-1711-3c8b-955b-35996e5e3d92">
+    <ContentKeyUsageRule kid="49a8f519-5f97-39da-9b03-66b7b6bbe833">
       <KeyPeriodFilter periodId="177383279"/>
     </ContentKeyUsageRule>
     
