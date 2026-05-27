@@ -1,0 +1,130 @@
+<CPIX xmlns="urn:dashif:org:cpix" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pskc="urn:ietf:params:xml:ns:keyprov:pskc" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:enc="http://www.w3.org/2001/04/xmlenc#" xsi:schemaLocation="urn:dashif:org:cpix cpix.xsd" contentId="test_1234">
+  <ContentKeyList>
+    <ContentKey kid="aa746750-2f32-3050-8fbe-ec57e026dfd4" commonEncryptionScheme="cbcs" explicitIV="iY14lCLBX+thMopBciLECA==">
+      <Data>
+        <pskc:Secret>
+          <pskc:PlainValue>6ghR9q+4jDIasAjZ60dbyA==</pskc:PlainValue>
+        </pskc:Secret>
+      </Data>
+    </ContentKey>
+
+    <ContentKey kid="5c787244-2bae-358c-9539-a05aca8be192" commonEncryptionScheme="cbcs" explicitIV="uSbsLBZmaWX2phgVOTRYLw==">
+      <Data>
+        <pskc:Secret>
+          <pskc:PlainValue>yd8B+WRebgQmyimgWzxo+g==</pskc:PlainValue>
+        </pskc:Secret>
+      </Data>
+    </ContentKey>
+
+    <ContentKey kid="7c946c71-7b13-37c4-95ff-90e3173cf094" commonEncryptionScheme="cbcs" explicitIV="lJRPoUpCwuORkm91t0YQ7g==">
+      <Data>
+        <pskc:Secret>
+          <pskc:PlainValue>Ig0SaRldYrnfCMQm6tVY8w==</pskc:PlainValue>
+        </pskc:Secret>
+      </Data>
+    </ContentKey>
+
+    <ContentKey kid="74098589-1fb4-3975-b285-62439004515e" commonEncryptionScheme="cbcs" explicitIV="b7BDmwCpCilwyrg7m3TjLA==">
+      <Data>
+        <pskc:Secret>
+          <pskc:PlainValue>8q/6mLqh+2gYNKJNXO9Gkg==</pskc:PlainValue>
+        </pskc:Secret>
+      </Data>
+    </ContentKey>
+
+    <ContentKey kid="b359ace7-837a-308a-9ee4-81e99668ba3b" commonEncryptionScheme="cbcs" explicitIV="bo/qO6aIhyfEHYrKwy5ITQ==">
+      <Data>
+        <pskc:Secret>
+          <pskc:PlainValue>UTLtUgbZqffcKimJ4PG5VQ==</pskc:PlainValue>
+        </pskc:Secret>
+      </Data>
+    </ContentKey>
+
+  </ContentKeyList>
+  <DRMSystemList>
+    <DRMSystem kid="aa746750-2f32-3050-8fbe-ec57e026dfd4" systemId="edef8ba9-79d6-4ace-a3c8-27dcd51d21ed">
+      <PSSH>AAAAX3Bzc2gAAAAA7e+LqXnWSs6jyCfc1R0h7QAAAD8SEKp0Z1AvMjBQj77sV+Am39QiIGV5SmhjM05sZEVsa0lqb2lkR1Z6ZEY4eE1qTTBJbjA9OLC17FRI88aJmwY=</PSSH>
+      <ContentProtectionData>PGNlbmM6cHNzaCB4bWxuczpjZW5jPSJ1cm46bXBlZzpjZW5jOjIwMTMiPkFBQUFYM0J6YzJnQUFBQUE3ZStMcVhuV1NzNmp5Q2ZjMVIwaDdRQUFBRDhTRUtwMFoxQXZNakJRajc3c1YrQW0zOVFpSUdWNVNtaGpNMDVzWkVWc2EwbHFiMmxrUjFaNlpFWTRlRTFxVFRCSmJqQTlPTEMxN0ZSSTg4YUptd1k9PC9jZW5jOnBzc2g+</ContentProtectionData>
+      <HLSSignalingData playlist="media">I0VYVC1YLUtFWTpNRVRIT0Q9U0FNUExFLUFFUyxVUkk9ImRhdGE6dGV4dC9wbGFpbjtiYXNlNjQsQUFBQVgzQnpjMmdBQUFBQTdlK0xxWG5XU3M2anlDZmMxUjBoN1FBQUFEOFNFS3AwWjFBdk1qQlFqNzdzVitBbTM5UWlJR1Y1U21oak0wNXNaRVZzYTBscWIybGtSMVo2WkVZNGVFMXFUVEJKYmpBOU9MQzE3RlJJODhhSm13WT0iLEtFWUZPUk1BVD0idXJuOnV1aWQ6ZWRlZjhiYTktNzlkNi00YWNlLWEzYzgtMjdkY2Q1MWQyMWVkIixLRVlGT1JNQVRWRVJTSU9OUz0iMSI=</HLSSignalingData>
+      <HLSSignalingData playlist="master">I0VYVC1YLVNFU1NJT04tS0VZOk1FVEhPRD1TQU1QTEUtQUVTLFVSST0iZGF0YTp0ZXh0L3BsYWluO2Jhc2U2NCxBQUFBWDNCemMyZ0FBQUFBN2UrTHFYbldTczZqeUNmYzFSMGg3UUFBQUQ4U0VLcDBaMUF2TWpCUWo3N3NWK0FtMzlRaUlHVjVTbWhqTTA1c1pFVnNhMGxxYjJsa1IxWjZaRVk0ZUUxcVRUQkpiakE5T0xDMTdGUkk4OGFKbXdZPSIsS0VZRk9STUFUPSJ1cm46dXVpZDplZGVmOGJhOS03OWQ2LTRhY2UtYTNjOC0yN2RjZDUxZDIxZWQiLEtFWUZPUk1BVFZFUlNJT05TPSIxIg==</HLSSignalingData>
+    </DRMSystem>
+
+    <DRMSystem kid="5c787244-2bae-358c-9539-a05aca8be192" systemId="edef8ba9-79d6-4ace-a3c8-27dcd51d21ed">
+      <PSSH>AAAAX3Bzc2gAAAAA7e+LqXnWSs6jyCfc1R0h7QAAAD8SEFx4ckQrrjWMlTmgWsqL4ZIiIGV5SmhjM05sZEVsa0lqb2lkR1Z6ZEY4eE1qTTBJbjA9OLG17FRI88aJmwY=</PSSH>
+      <ContentProtectionData>PGNlbmM6cHNzaCB4bWxuczpjZW5jPSJ1cm46bXBlZzpjZW5jOjIwMTMiPkFBQUFYM0J6YzJnQUFBQUE3ZStMcVhuV1NzNmp5Q2ZjMVIwaDdRQUFBRDhTRUZ4NGNrUXJyaldNbFRtZ1dzcUw0WklpSUdWNVNtaGpNMDVzWkVWc2EwbHFiMmxrUjFaNlpFWTRlRTFxVFRCSmJqQTlPTEcxN0ZSSTg4YUptd1k9PC9jZW5jOnBzc2g+</ContentProtectionData>
+      <HLSSignalingData playlist="media">I0VYVC1YLUtFWTpNRVRIT0Q9U0FNUExFLUFFUyxVUkk9ImRhdGE6dGV4dC9wbGFpbjtiYXNlNjQsQUFBQVgzQnpjMmdBQUFBQTdlK0xxWG5XU3M2anlDZmMxUjBoN1FBQUFEOFNFRng0Y2tRcnJqV01sVG1nV3NxTDRaSWlJR1Y1U21oak0wNXNaRVZzYTBscWIybGtSMVo2WkVZNGVFMXFUVEJKYmpBOU9MRzE3RlJJODhhSm13WT0iLEtFWUZPUk1BVD0idXJuOnV1aWQ6ZWRlZjhiYTktNzlkNi00YWNlLWEzYzgtMjdkY2Q1MWQyMWVkIixLRVlGT1JNQVRWRVJTSU9OUz0iMSI=</HLSSignalingData>
+      <HLSSignalingData playlist="master">I0VYVC1YLVNFU1NJT04tS0VZOk1FVEhPRD1TQU1QTEUtQUVTLFVSST0iZGF0YTp0ZXh0L3BsYWluO2Jhc2U2NCxBQUFBWDNCemMyZ0FBQUFBN2UrTHFYbldTczZqeUNmYzFSMGg3UUFBQUQ4U0VGeDRja1FycmpXTWxUbWdXc3FMNFpJaUlHVjVTbWhqTTA1c1pFVnNhMGxxYjJsa1IxWjZaRVk0ZUUxcVRUQkpiakE5T0xHMTdGUkk4OGFKbXdZPSIsS0VZRk9STUFUPSJ1cm46dXVpZDplZGVmOGJhOS03OWQ2LTRhY2UtYTNjOC0yN2RjZDUxZDIxZWQiLEtFWUZPUk1BVFZFUlNJT05TPSIxIg==</HLSSignalingData>
+    </DRMSystem>
+
+    <DRMSystem kid="7c946c71-7b13-37c4-95ff-90e3173cf094" systemId="edef8ba9-79d6-4ace-a3c8-27dcd51d21ed">
+      <PSSH>AAAAX3Bzc2gAAAAA7e+LqXnWSs6jyCfc1R0h7QAAAD8SEHyUbHF7EzfElf+Q4xc88JQiIGV5SmhjM05sZEVsa0lqb2lkR1Z6ZEY4eE1qTTBJbjA9OLK17FRI88aJmwY=</PSSH>
+      <ContentProtectionData>PGNlbmM6cHNzaCB4bWxuczpjZW5jPSJ1cm46bXBlZzpjZW5jOjIwMTMiPkFBQUFYM0J6YzJnQUFBQUE3ZStMcVhuV1NzNmp5Q2ZjMVIwaDdRQUFBRDhTRUh5VWJIRjdFemZFbGYrUTR4Yzg4SlFpSUdWNVNtaGpNMDVzWkVWc2EwbHFiMmxrUjFaNlpFWTRlRTFxVFRCSmJqQTlPTEsxN0ZSSTg4YUptd1k9PC9jZW5jOnBzc2g+</ContentProtectionData>
+      <HLSSignalingData playlist="media">I0VYVC1YLUtFWTpNRVRIT0Q9U0FNUExFLUFFUyxVUkk9ImRhdGE6dGV4dC9wbGFpbjtiYXNlNjQsQUFBQVgzQnpjMmdBQUFBQTdlK0xxWG5XU3M2anlDZmMxUjBoN1FBQUFEOFNFSHlVYkhGN0V6ZkVsZitRNHhjODhKUWlJR1Y1U21oak0wNXNaRVZzYTBscWIybGtSMVo2WkVZNGVFMXFUVEJKYmpBOU9MSzE3RlJJODhhSm13WT0iLEtFWUZPUk1BVD0idXJuOnV1aWQ6ZWRlZjhiYTktNzlkNi00YWNlLWEzYzgtMjdkY2Q1MWQyMWVkIixLRVlGT1JNQVRWRVJTSU9OUz0iMSI=</HLSSignalingData>
+      <HLSSignalingData playlist="master">I0VYVC1YLVNFU1NJT04tS0VZOk1FVEhPRD1TQU1QTEUtQUVTLFVSST0iZGF0YTp0ZXh0L3BsYWluO2Jhc2U2NCxBQUFBWDNCemMyZ0FBQUFBN2UrTHFYbldTczZqeUNmYzFSMGg3UUFBQUQ4U0VIeVViSEY3RXpmRWxmK1E0eGM4OEpRaUlHVjVTbWhqTTA1c1pFVnNhMGxxYjJsa1IxWjZaRVk0ZUUxcVRUQkpiakE5T0xLMTdGUkk4OGFKbXdZPSIsS0VZRk9STUFUPSJ1cm46dXVpZDplZGVmOGJhOS03OWQ2LTRhY2UtYTNjOC0yN2RjZDUxZDIxZWQiLEtFWUZPUk1BVFZFUlNJT05TPSIxIg==</HLSSignalingData>
+    </DRMSystem>
+
+    <DRMSystem kid="74098589-1fb4-3975-b285-62439004515e" systemId="edef8ba9-79d6-4ace-a3c8-27dcd51d21ed">
+      <PSSH>AAAAX3Bzc2gAAAAA7e+LqXnWSs6jyCfc1R0h7QAAAD8SEHQJhYkftDl1soViQ5AEUV4iIGV5SmhjM05sZEVsa0lqb2lkR1Z6ZEY4eE1qTTBJbjA9OLO17FRI88aJmwY=</PSSH>
+      <ContentProtectionData>PGNlbmM6cHNzaCB4bWxuczpjZW5jPSJ1cm46bXBlZzpjZW5jOjIwMTMiPkFBQUFYM0J6YzJnQUFBQUE3ZStMcVhuV1NzNmp5Q2ZjMVIwaDdRQUFBRDhTRUhRSmhZa2Z0RGwxc29WaVE1QUVVVjRpSUdWNVNtaGpNMDVzWkVWc2EwbHFiMmxrUjFaNlpFWTRlRTFxVFRCSmJqQTlPTE8xN0ZSSTg4YUptd1k9PC9jZW5jOnBzc2g+</ContentProtectionData>
+      <HLSSignalingData playlist="media">I0VYVC1YLUtFWTpNRVRIT0Q9U0FNUExFLUFFUyxVUkk9ImRhdGE6dGV4dC9wbGFpbjtiYXNlNjQsQUFBQVgzQnpjMmdBQUFBQTdlK0xxWG5XU3M2anlDZmMxUjBoN1FBQUFEOFNFSFFKaFlrZnREbDFzb1ZpUTVBRVVWNGlJR1Y1U21oak0wNXNaRVZzYTBscWIybGtSMVo2WkVZNGVFMXFUVEJKYmpBOU9MTzE3RlJJODhhSm13WT0iLEtFWUZPUk1BVD0idXJuOnV1aWQ6ZWRlZjhiYTktNzlkNi00YWNlLWEzYzgtMjdkY2Q1MWQyMWVkIixLRVlGT1JNQVRWRVJTSU9OUz0iMSI=</HLSSignalingData>
+      <HLSSignalingData playlist="master">I0VYVC1YLVNFU1NJT04tS0VZOk1FVEhPRD1TQU1QTEUtQUVTLFVSST0iZGF0YTp0ZXh0L3BsYWluO2Jhc2U2NCxBQUFBWDNCemMyZ0FBQUFBN2UrTHFYbldTczZqeUNmYzFSMGg3UUFBQUQ4U0VIUUpoWWtmdERsMXNvVmlRNUFFVVY0aUlHVjVTbWhqTTA1c1pFVnNhMGxxYjJsa1IxWjZaRVk0ZUUxcVRUQkpiakE5T0xPMTdGUkk4OGFKbXdZPSIsS0VZRk9STUFUPSJ1cm46dXVpZDplZGVmOGJhOS03OWQ2LTRhY2UtYTNjOC0yN2RjZDUxZDIxZWQiLEtFWUZPUk1BVFZFUlNJT05TPSIxIg==</HLSSignalingData>
+    </DRMSystem>
+
+    <DRMSystem kid="b359ace7-837a-308a-9ee4-81e99668ba3b" systemId="edef8ba9-79d6-4ace-a3c8-27dcd51d21ed">
+      <PSSH>AAAAX3Bzc2gAAAAA7e+LqXnWSs6jyCfc1R0h7QAAAD8SELNZrOeDejCKnuSB6ZZoujsiIGV5SmhjM05sZEVsa0lqb2lkR1Z6ZEY4eE1qTTBJbjA9OLS17FRI88aJmwY=</PSSH>
+      <ContentProtectionData>PGNlbmM6cHNzaCB4bWxuczpjZW5jPSJ1cm46bXBlZzpjZW5jOjIwMTMiPkFBQUFYM0J6YzJnQUFBQUE3ZStMcVhuV1NzNmp5Q2ZjMVIwaDdRQUFBRDhTRUxOWnJPZURlakNLbnVTQjZaWm91anNpSUdWNVNtaGpNMDVzWkVWc2EwbHFiMmxrUjFaNlpFWTRlRTFxVFRCSmJqQTlPTFMxN0ZSSTg4YUptd1k9PC9jZW5jOnBzc2g+</ContentProtectionData>
+      <HLSSignalingData playlist="media">I0VYVC1YLUtFWTpNRVRIT0Q9U0FNUExFLUFFUyxVUkk9ImRhdGE6dGV4dC9wbGFpbjtiYXNlNjQsQUFBQVgzQnpjMmdBQUFBQTdlK0xxWG5XU3M2anlDZmMxUjBoN1FBQUFEOFNFTE5ack9lRGVqQ0tudVNCNlpab3Vqc2lJR1Y1U21oak0wNXNaRVZzYTBscWIybGtSMVo2WkVZNGVFMXFUVEJKYmpBOU9MUzE3RlJJODhhSm13WT0iLEtFWUZPUk1BVD0idXJuOnV1aWQ6ZWRlZjhiYTktNzlkNi00YWNlLWEzYzgtMjdkY2Q1MWQyMWVkIixLRVlGT1JNQVRWRVJTSU9OUz0iMSI=</HLSSignalingData>
+      <HLSSignalingData playlist="master">I0VYVC1YLVNFU1NJT04tS0VZOk1FVEhPRD1TQU1QTEUtQUVTLFVSST0iZGF0YTp0ZXh0L3BsYWluO2Jhc2U2NCxBQUFBWDNCemMyZ0FBQUFBN2UrTHFYbldTczZqeUNmYzFSMGg3UUFBQUQ4U0VMTlpyT2VEZWpDS251U0I2WlpvdWpzaUlHVjVTbWhqTTA1c1pFVnNhMGxxYjJsa1IxWjZaRVk0ZUUxcVRUQkpiakE5T0xTMTdGUkk4OGFKbXdZPSIsS0VZRk9STUFUPSJ1cm46dXVpZDplZGVmOGJhOS03OWQ2LTRhY2UtYTNjOC0yN2RjZDUxZDIxZWQiLEtFWUZPUk1BVFZFUlNJT05TPSIxIg==</HLSSignalingData>
+    </DRMSystem>
+
+    <DRMSystem kid="aa746750-2f32-3050-8fbe-ec57e026dfd4" systemId="94ce86fb-07ff-4f43-adb8-93d2fa968ca2">
+      <HLSSignalingData playlist="media">I0VYVC1YLUtFWTpNRVRIT0Q9U0FNUExFLUFFUyxVUkk9Imh0dHBzOi8va2V5c2VydmVyLnVuaWZpZWQtc3RyZWFtaW5nLmNvbS9rZXkvNmdoUjlxLTRqRElhc0FqWjYwZGJ5QT09IixLRVlGT1JNQVQ9ImlkZW50aXR5IixLRVlGT1JNQVRWRVJTSU9OUz0iMSIsSVY9MHg4OThkNzg5NDIyYzE1ZmViNjEzMjhhNDE3MjIyYzQwOA==</HLSSignalingData>
+    </DRMSystem>
+
+    <DRMSystem kid="5c787244-2bae-358c-9539-a05aca8be192" systemId="94ce86fb-07ff-4f43-adb8-93d2fa968ca2">
+      <HLSSignalingData playlist="media">I0VYVC1YLUtFWTpNRVRIT0Q9U0FNUExFLUFFUyxVUkk9Imh0dHBzOi8va2V5c2VydmVyLnVuaWZpZWQtc3RyZWFtaW5nLmNvbS9rZXkveWQ4Qi1XUmViZ1FteWltZ1d6eG8tZz09IixLRVlGT1JNQVQ9ImlkZW50aXR5IixLRVlGT1JNQVRWRVJTSU9OUz0iMSIsSVY9MHhiOTI2ZWMyYzE2NjY2OTY1ZjZhNjE4MTUzOTM0NTgyZg==</HLSSignalingData>
+    </DRMSystem>
+
+    <DRMSystem kid="7c946c71-7b13-37c4-95ff-90e3173cf094" systemId="94ce86fb-07ff-4f43-adb8-93d2fa968ca2">
+      <HLSSignalingData playlist="media">I0VYVC1YLUtFWTpNRVRIT0Q9U0FNUExFLUFFUyxVUkk9Imh0dHBzOi8va2V5c2VydmVyLnVuaWZpZWQtc3RyZWFtaW5nLmNvbS9rZXkvSWcwU2FSbGRZcm5mQ01RbTZ0Vlk4dz09IixLRVlGT1JNQVQ9ImlkZW50aXR5IixLRVlGT1JNQVRWRVJTSU9OUz0iMSIsSVY9MHg5NDk0NGZhMTRhNDJjMmUzOTE5MjZmNzViNzQ2MTBlZQ==</HLSSignalingData>
+    </DRMSystem>
+
+    <DRMSystem kid="74098589-1fb4-3975-b285-62439004515e" systemId="94ce86fb-07ff-4f43-adb8-93d2fa968ca2">
+      <HLSSignalingData playlist="media">I0VYVC1YLUtFWTpNRVRIT0Q9U0FNUExFLUFFUyxVUkk9Imh0dHBzOi8va2V5c2VydmVyLnVuaWZpZWQtc3RyZWFtaW5nLmNvbS9rZXkvOHFfNm1McWgtMmdZTktKTlhPOUdrZz09IixLRVlGT1JNQVQ9ImlkZW50aXR5IixLRVlGT1JNQVRWRVJTSU9OUz0iMSIsSVY9MHg2ZmIwNDM5YjAwYTkwYTI5NzBjYWI4M2I5Yjc0ZTMyYw==</HLSSignalingData>
+    </DRMSystem>
+
+    <DRMSystem kid="b359ace7-837a-308a-9ee4-81e99668ba3b" systemId="94ce86fb-07ff-4f43-adb8-93d2fa968ca2">
+      <HLSSignalingData playlist="media">I0VYVC1YLUtFWTpNRVRIT0Q9U0FNUExFLUFFUyxVUkk9Imh0dHBzOi8va2V5c2VydmVyLnVuaWZpZWQtc3RyZWFtaW5nLmNvbS9rZXkvVVRMdFVnYlpxZmZjS2ltSjRQRzVWUT09IixLRVlGT1JNQVQ9ImlkZW50aXR5IixLRVlGT1JNQVRWRVJTSU9OUz0iMSIsSVY9MHg2ZThmZWEzYmE2ODg4NzI3YzQxZDhhY2FjMzJlNDg0ZA==</HLSSignalingData>
+    </DRMSystem>
+
+  </DRMSystemList>
+  <ContentKeyPeriodList>
+    <ContentKeyPeriod id="177937072" start="2026-05-27T08:30:00Z" end="2026-05-27T08:31:00Z"/>
+    <ContentKeyPeriod id="177937073" start="2026-05-27T08:31:00Z" end="2026-05-27T08:32:00Z"/>
+    <ContentKeyPeriod id="177937074" start="2026-05-27T08:32:00Z" end="2026-05-27T08:33:00Z"/>
+    <ContentKeyPeriod id="177937075" start="2026-05-27T08:33:00Z" end="2026-05-27T08:34:00Z"/>
+    <ContentKeyPeriod id="177937076" start="2026-05-27T08:34:00Z" end="2026-05-27T08:35:00Z"/>
+  </ContentKeyPeriodList>
+  <ContentKeyUsageRuleList>
+    <ContentKeyUsageRule kid="aa746750-2f32-3050-8fbe-ec57e026dfd4" >
+      <KeyPeriodFilter periodId="177937072"/>
+    </ContentKeyUsageRule>
+
+    <ContentKeyUsageRule kid="5c787244-2bae-358c-9539-a05aca8be192">
+      <KeyPeriodFilter periodId="177937073"/>
+    </ContentKeyUsageRule>
+
+    <ContentKeyUsageRule kid="7c946c71-7b13-37c4-95ff-90e3173cf094">
+      <KeyPeriodFilter periodId="177937074"/>
+    </ContentKeyUsageRule>
+
+    <ContentKeyUsageRule kid="74098589-1fb4-3975-b285-62439004515e">
+      <KeyPeriodFilter periodId="177937075"/>
+    </ContentKeyUsageRule>
+
+    <ContentKeyUsageRule kid="b359ace7-837a-308a-9ee4-81e99668ba3b">
+      <KeyPeriodFilter periodId="177937076"/>
+    </ContentKeyUsageRule>
+
+  </ContentKeyUsageRuleList>
+</CPIX>
